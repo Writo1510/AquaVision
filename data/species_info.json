@@ -1,0 +1,167 @@
+{
+  "Pterois volitans": {
+    "common_name": "Red lionfish",
+    "biology": "Banded lionfish with feathery pectoral fins and long venomous dorsal spines; very similar to its relative in the genus Pterois.",
+    "habitat": "Coral and rocky reefs, lagoons, seagrass, mangroves and artificial structures such as wrecks, from shallow water to deeper reef.",
+    "ecological_importance": "Where invasive, it eats many young native reef fish and competes with native predators, so it is controlled by culling and fishing.",
+    "conservation_status": "Least Concern (IUCN).",
+    "sources": [
+      "https://www.fishbase.se/summary/Pterois-volitans",
+      "https://www.iucnredlist.org/search?query=Pterois%20volitans&searchType=species"
+    ],
+    "distribution": "Native to the Indo-Pacific; invasive in the western Atlantic, Caribbean and Gulf of Mexico.",
+    "diet": "Ambush predator of small fishes and crustaceans, swallowed whole.",
+    "behaviour": "Hunts mainly at dusk and night, herding prey into a corner with its fins; the venomous spines are used in defence. Breeds frequently.",
+    "facts": "The Atlantic invasion is widely thought to have started with aquarium releases off Florida in the 1980s. Their spines give a painful sting, so never handle them."
+  },
+  "Pterois miles": {
+    "common_name": "Devil firefish (common lionfish)",
+    "biology": "Banded lionfish with feathery pectoral fins and long venomous dorsal spines; very similar to its relative in the genus Pterois.",
+    "habitat": "Coral and rocky reefs, lagoons, seagrass, mangroves and artificial structures such as wrecks, from shallow water to deeper reef.",
+    "ecological_importance": "Where invasive, it eats many young native reef fish and competes with native predators, so it is controlled by culling and fishing.",
+    "conservation_status": "Least Concern (IUCN).",
+    "sources": [
+      "https://www.fishbase.se/summary/Pterois-miles",
+      "https://www.iucnredlist.org/search?query=Pterois%20miles&searchType=species"
+    ],
+    "distribution": "Native to the Indian Ocean and Red Sea; invasive in the Mediterranean.",
+    "diet": "Ambush predator of small fishes and crustaceans, swallowed whole.",
+    "behaviour": "Hunts mainly at dusk and night, herding prey into a corner with its fins; the venomous spines are used in defence. Breeds frequently.",
+    "facts": "The Atlantic invasion is widely thought to have started with aquarium releases off Florida in the 1980s. Their spines give a painful sting, so never handle them."
+  },
+  "Amphiprion ocellaris": {
+    "common_name": "Ocellaris clownfish",
+    "biology": "Small orange clownfish with three white bands edged in thin black lines; grows to roughly 11 cm.",
+    "habitat": "Sheltered coral reefs and lagoons in shallow water, living among the tentacles of host sea anemones.",
+    "ecological_importance": "Takes part in a mutualism with its host anemone, which gives it shelter; the fish can defend the anemone and supply nutrients.",
+    "conservation_status": "Least Concern (IUCN). Collected for the aquarium trade.",
+    "sources": [
+      "https://www.fishbase.se/summary/Amphiprion-ocellaris",
+      "https://www.iucnredlist.org/search?query=Amphiprion%20ocellaris&searchType=species"
+    ],
+    "distribution": "Eastern Indian Ocean and western Pacific: Andaman Sea, Southeast Asia and northern Australia north to the Ryukyu Islands.",
+    "diet": "Omnivore: algae, zooplankton and small crustaceans, plus scraps from its host anemone.",
+    "behaviour": "Lives in a small group in one anemone: a breeding pair and smaller non-breeders. All start as males and the dominant one can become female.",
+    "facts": "Clownfish are born male and the dominant fish of a group can change sex to female. The film Finding Nemo made this fish famous."
+  },
+  "Amphiprion percula": {
+    "common_name": "Orange clownfish",
+    "biology": "Bright orange clownfish with three white bands bordered by black; very similar to A. ocellaris (usually 10 dorsal-fin spines versus 11).",
+    "habitat": "Lagoons and reef slopes in shallow water, living with host anemones such as Heteractis magnifica and Stichodactyla gigantea.",
+    "ecological_importance": "Mutualist of host anemones; also an important prey fish when young.",
+    "conservation_status": "Least Concern (IUCN). Collected for the aquarium trade.",
+    "sources": [
+      "https://www.fishbase.se/summary/Amphiprion-percula",
+      "https://www.iucnredlist.org/search?query=Amphiprion%20percula&searchType=species"
+    ],
+    "distribution": "Southwestern Pacific: northern Great Barrier Reef and New Guinea region east to the Solomon Islands and Vanuatu.",
+    "diet": "Omnivore: algae and zooplankton.",
+    "behaviour": "Each anemone holds a strict size hierarchy: one breeding female, one breeding male and smaller non-breeders.",
+    "facts": "Also called the clown anemonefish. Studies of its larvae show that many young settle on or near their parents' reef."
+  },
+  "Chelonia mydas": {
+    "common_name": "Green sea turtle",
+    "biology": "Large sea turtle with a smooth, oval shell about 1 m long; named for the greenish colour of its body fat.",
+    "habitat": "Tropical and subtropical coastal waters: seagrass meadows, reefs and bays; females nest on sandy beaches.",
+    "ecological_importance": "Grazing keeps seagrass beds healthy, and eggs carry nutrients from the sea into beach dunes.",
+    "conservation_status": "Listed as Endangered in the IUCN's 2004 global assessment; it has been reassessed since, so check the current IUCN Red List entry.",
+    "sources": [
+      "https://www.sealifebase.se/summary/Chelonia-mydas",
+      "https://www.iucnredlist.org/search?query=Chelonia%20mydas&searchType=species"
+    ],
+    "distribution": "Tropical and subtropical seas of the Atlantic, Indian and Pacific Oceans.",
+    "diet": "Juveniles eat a mix including jellyfish and invertebrates; adults mostly graze seagrass and algae.",
+    "behaviour": "Migrates long distances between feeding areas and nesting beaches; females lay several nests in a season, usually every few years.",
+    "facts": "Nest temperature decides hatchling sex, with warmer nests producing more females. Resting turtles can stay underwater for hours."
+  },
+  "Hippocampus kuda": {
+    "common_name": "Spotted seahorse",
+    "biology": "Medium-sized seahorse, typically around 17 cm; colour varies from yellow to brown or black, often with small dark spots.",
+    "habitat": "Shallow coastal waters, estuaries, seagrass beds and mangroves; sometimes clings to floating debris.",
+    "ecological_importance": "A camouflaged predator of small crustaceans whose survival depends on seagrass, mangrove and coral habitats.",
+    "conservation_status": "Vulnerable (IUCN). All seahorses are listed on CITES Appendix II; threats include the medicine trade, bycatch and habitat loss.",
+    "sources": [
+      "https://www.fishbase.se/summary/Hippocampus-kuda",
+      "https://www.iucnredlist.org/search?query=Hippocampus%20kuda&searchType=species"
+    ],
+    "distribution": "Indo-West Pacific, from the Indian coast and Southeast Asia to southern Japan and northern Australia.",
+    "diet": "Small crustaceans such as copepods and mysids, sucked in whole.",
+    "behaviour": "Holds on to seagrass or coral with its prehensile tail; pairs bond during the breeding season and the male carries the eggs.",
+    "facts": "Males carry the developing eggs in a brood pouch and give birth. Seahorses have no teeth and no stomach."
+  },
+  "Linckia laevigata": {
+    "common_name": "Blue sea star",
+    "biology": "Bright blue sea star with five long cylindrical arms, up to about 30 cm across; colour can also be purple, orange or mottled.",
+    "habitat": "Shallow tropical reefs: reef flats, lagoons, rubble and sand.",
+    "ecological_importance": "Feeds on detritus and films on rock, taking part in nutrient recycling on the reef.",
+    "conservation_status": "No IUCN Red List category confirmed here; check the IUCN Red List. It is collected for the aquarium and souvenir trade.",
+    "sources": [
+      "https://www.sealifebase.se/summary/Linckia-laevigata",
+      "https://www.iucnredlist.org/search?query=Linckia%20laevigata&searchType=species"
+    ],
+    "distribution": "Tropical Indo-Pacific, from East Africa across to the western and central Pacific.",
+    "diet": "Detritus, algae and microorganisms on reef surfaces.",
+    "behaviour": "Slow-moving. It can reproduce asexually: a detached arm can regrow into a whole new sea star.",
+    "facts": "A single arm can regrow a whole animal. Its colour varies widely between individuals."
+  },
+  "Mobula birostris": {
+    "common_name": "Giant oceanic manta ray",
+    "biology": "The largest ray: disc width commonly 4-5 m and up to about 7 m; dark above, pale below with a spot pattern unique to each animal.",
+    "habitat": "Open ocean and coastal waters, visiting reef cleaning stations and areas where plankton-rich water wells up.",
+    "ecological_importance": "A large plankton feeder that moves energy from plankton to larger predators; also valuable for dive tourism.",
+    "conservation_status": "Endangered (IUCN). Threats include fishing for gill plates, bycatch and very slow reproduction; CITES Appendix II.",
+    "sources": [
+      "https://www.fishbase.se/summary/Mobula-birostris",
+      "https://www.iucnredlist.org/search?query=Mobula%20birostris&searchType=species"
+    ],
+    "distribution": "Tropical, subtropical and some temperate waters of the Atlantic, Indian and Pacific Oceans.",
+    "diet": "Filter-feeds on zooplankton such as krill and copepods, swimming with its mouth open.",
+    "behaviour": "Often solitary, sometimes gathering to feed or be cleaned; migratory, and females usually give birth to a single pup at a time.",
+    "facts": "Individuals are identified from photographs of their belly spots. It was recognised as a separate species from the reef manta (M. alfredi) in 2009."
+  },
+  "Octopus vulgaris": {
+    "common_name": "Common octopus",
+    "biology": "Medium-large octopus with a mantle up to about 25 cm and arms up to about 1 m; skin changes colour and texture. Lives 1-2 years.",
+    "habitat": "Rocky and coral reef bottoms and seagrass, from shallow water to about 200 m, sheltering in dens.",
+    "ecological_importance": "Both predator and prey: it controls crustacean and mollusc numbers and is eaten by fish, eels and marine mammals; also heavily fished.",
+    "conservation_status": "Least Concern (IUCN); heavily fished in many regions.",
+    "sources": [
+      "https://www.sealifebase.se/summary/Octopus-vulgaris",
+      "https://www.iucnredlist.org/search?query=Octopus%20vulgaris&searchType=species"
+    ],
+    "distribution": "Eastern Atlantic and Mediterranean to the western Atlantic; the name has long been used for a complex of similar species worldwide, so records outside these areas need care.",
+    "diet": "Carnivore: crabs, lobsters, bivalves, snails and fish.",
+    "behaviour": "Solitary and mostly active at dusk and night; learns and solves problems. Females guard their eggs and die after they hatch.",
+    "facts": "It has three hearts and blue, copper-based blood. It can change colour and skin texture in a fraction of a second."
+  },
+  "Paracanthurus hepatus": {
+    "common_name": "Blue tang",
+    "biology": "Royal-blue surgeonfish with a black palette-shaped marking and a yellow tail, up to about 30 cm; a sharp spine sits at the base of the tail.",
+    "habitat": "Coral-rich reef slopes and lagoons; juveniles shelter in branching corals.",
+    "ecological_importance": "A plankton feeder that links open-water food to the reef; its young depend on branching coral.",
+    "conservation_status": "Least Concern (IUCN). Heavily collected for the aquarium trade.",
+    "sources": [
+      "https://www.fishbase.se/summary/Paracanthurus-hepatus",
+      "https://www.iucnredlist.org/search?query=Paracanthurus%20hepatus&searchType=species"
+    ],
+    "distribution": "Indo-Pacific, from East Africa east to Samoa, north to southern Japan.",
+    "diet": "Mainly zooplankton, with some algae.",
+    "behaviour": "Juveniles stay close to branching coral; adults often form groups that feed in the water above the reef.",
+    "facts": "Its looks inspired the character Dory in Finding Nemo. Surgeonfish are named for the scalpel-like spines near their tail."
+  },
+  "Pomacanthus imperator": {
+    "common_name": "Emperor angelfish",
+    "biology": "Adults are blue with bright yellow stripes and a dark blue-edged eye mask, up to about 40 cm; juveniles are dark blue with white and pale blue rings.",
+    "habitat": "Coral-rich lagoons and outer reefs, often near caves and crevices.",
+    "ecological_importance": "Grazes sponges and other reef-surface life, helping shape the reef community.",
+    "conservation_status": "Least Concern (IUCN).",
+    "sources": [
+      "https://www.fishbase.se/summary/Pomacanthus-imperator",
+      "https://www.iucnredlist.org/search?query=Pomacanthus%20imperator&searchType=species"
+    ],
+    "distribution": "Indo-Pacific, from the Red Sea and East Africa east to Hawaii and the Tuamotus.",
+    "diet": "Mainly sponges and tunicates, with algae and some plankton.",
+    "behaviour": "Territorial: a male commonly holds a home range shared with several females.",
+    "facts": "Juveniles look very different from the striped adults. The change happens as the fish grows."
+  }
+}

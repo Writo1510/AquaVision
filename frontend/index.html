@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-t="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AquaVision - Marine Organism Detection &amp; Classification</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#071B2C;--s1:#0B263D;--s2:#123F5A;--t:#13B8A6;--c:#43D9D0;--sf:#A5E8D8;--tx:#F4F8FA;--mu:#8295A5;--bd:#ffffff1c}
+[data-t=light]{--bg:#F4F8FA;--s1:#fff;--s2:#E4EFF4;--tx:#071B2C;--mu:#5b7284;--bd:#0b263d1f}
+*{box-sizing:border-box;margin:0}body{font:14px Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;height:100vh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+nav{width:236px;background:var(--s1);border-right:1px solid var(--bd);display:flex;flex-direction:column;padding:16px 10px;transition:.25s;flex:none}
+nav.sm{width:68px}nav.sm .lb{display:none}
+.logo{font-weight:800;font-size:18px;padding:4px 10px 18px;color:var(--c);display:flex;justify-content:space-between;align-items:center}
+.nb{display:flex;gap:12px;align-items:center;width:100%;padding:11px 12px;border:0;border-radius:12px;background:none;color:var(--mu);text-align:left;margin-bottom:3px}
+.nb:hover{background:var(--s2)}.nb.on{background:linear-gradient(90deg,#13B8A633,transparent);color:var(--c);box-shadow:inset 3px 0 var(--t)}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.user{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid var(--bd)}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--t),var(--s2));display:grid;place-items:center;font-weight:800;flex:none}
+main{flex:1;overflow:auto;padding:28px 34px;background:radial-gradient(900px 400px at 80% -10%,#13B8A622,transparent)}
+h1{font-size:26px;font-weight:800;margin-bottom:4px}h2{font-size:16px;margin:22px 0 10px}.mu{color:var(--mu)}.sub{color:var(--mu);margin-bottom:20px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.g{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.big{font-size:30px;font-weight:800;color:var(--c)}
+.btn{background:linear-gradient(135deg,var(--t),var(--c));color:#04202b;border:0;border-radius:12px;padding:11px 20px;font-weight:800}
+.btn.o{background:none;border:1px solid var(--bd);color:var(--tx);font-weight:600;padding:8px 14px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{padding:30px;border-radius:20px;background:linear-gradient(120deg,var(--s2),var(--s1));border:1px solid var(--bd);margin-bottom:18px}
+.dz{display:block;border:2px dashed var(--t);border-radius:20px;padding:46px 20px;text-align:center;background:#13B8A60d;cursor:pointer}
+.dz.drag{background:#13B8A633}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--s2)}
+.hi{background:#13B8A633;color:var(--sf)}.mo{background:#e8b84a33;color:#f1cf7a}.lo{background:#e2655f33;color:#f09a96}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.th{width:54px;height:54px;border-radius:10px;object-fit:cover;background:var(--s2);flex:none}
+.sp{flex:1}table{width:100%;border-collapse:collapse}
+.stage{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--mu)}.stage.on{color:var(--c);font-weight:800}.stage.ok{color:var(--sf)}
+.bar{height:10px;background:var(--s2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--t),var(--c));transition:width .4s}
+.stg{position:relative;overflow:auto;border-radius:14px;background:#000;max-height:70vh}.zoom{position:relative;transform-origin:top left;display:inline-block;transition:transform .2s}
+.zoom img{display:block;max-width:100%}.bx{position:absolute;border:2px solid;border-radius:4px;cursor:pointer}.bx.sel{box-shadow:0 0 0 3px #fff8}
+.bx span{position:absolute;left:-2px;top:-22px;font-size:11px;font-weight:800;color:#04202b;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.hb .bx{display:none}.hl .bx span{display:none}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.res{display:grid;grid-template-columns:1fr 280px;gap:16px}@media(max-width:1000px){.res{grid-template-columns:1fr}}
+details.card{margin-top:12px;padding:0}details.card>summary{list-style:none;padding:14px 18px;cursor:pointer;display:flex;gap:14px;align-items:center}
+details.card.sel{border-color:var(--c)}.bd{padding:0 18px 18px}
+.crop{width:64px;height:64px;border-radius:10px;background-repeat:no-repeat;flex:none;border:2px solid}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:10px 0}.kv b{color:var(--mu);font-weight:600}
+#pn{position:fixed;right:0;top:0;bottom:0;width:min(480px,100%);background:var(--s1);border-left:1px solid var(--bd);padding:26px;overflow:auto;transform:translateX(105%);transition:.3s;z-index:9;box-shadow:-20px 0 50px #0006}#pn.open{transform:none}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.chain span{background:var(--s2);padding:4px 10px;border-radius:8px;font-size:12px}
+.chain span.n{opacity:.5}
+input[type=text],input[type=password],select{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%}
+.note{font-size:12px;color:var(--mu);margin-top:6px}.tile{height:110px;border-radius:12px;background:linear-gradient(135deg,var(--s2),var(--t));display:grid;place-items:center;font-size:34px;font-weight:800;opacity:.9;margin-bottom:10px}
+.warn{background:#e8b84a22;border:1px solid #e8b84a55;border-radius:12px;padding:12px 14px;margin:12px 0}
+canvas{max-height:230px}
+#mp{height:64vh;border-radius:16px;border:1px solid var(--bd);position:relative;z-index:0}
+[data-t=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--s1);color:var(--tx)}
+</style></head>
+<body>
+<nav id="nv"></nav><main id="mn"></main><aside id="pn"></aside>
+<script>
+const $=s=>document.querySelector(s),sleep=t=>new Promise(r=>setTimeout(r,t)),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={dash:'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z',det:'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 9a3 3 0 100 6 3 3 0 000-6z',hist:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',lib:'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16',ana:'M5 20V10M12 20V4M19 20v-7',map:'M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12a2 2 0 100-4 2 2 0 000 4z',set:'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3'};
+const NAV=[['dash','Dashboard'],['det','Detect & Classify'],['hist','Detection History'],['map','Observation Map'],['lib','Marine Species Library'],['ana','Analytics'],['set','Settings']];
+const COL=['#43D9D0','#f1cf7a','#f09a96','#a5b4fc','#86efac','#f9a8d4','#fdba74','#67e8f9'];
+const PAGES={dash:'dash',det:'det',res:'det',hist:'hist',lib:'lib',ana:'ana',set:'set',map:'map'};
+const S={page:'dash',files:[],res:[],ri:0,sel:0,busy:null,live:false,q:'',lib:[],cred:{},loc:{lat:'',lon:'',date:''},info:{},hist:JSON.parse(localStorage.aqh||'[]'),
+ pub:false,adm:true,cfg:Object.assign({api:(location.port==='5173'||location.protocol==='file:')?'http://127.0.0.1:8000':location.origin,key:'',mode:'auto',conf:.5,max:20,box:1,lab:1,alts:3,hi:1,theme:'dark'},JSON.parse(localStorage.aqc||'{}'))};
+const save=()=>{localStorage.aqc=JSON.stringify(S.cfg);localStorage.aqh=JSON.stringify(S.hist.slice(0,60))};
+const band=c=>c>=.9?['hi','High confidence']:c>=.7?['mo','Moderate confidence']:['lo','Low confidence'];
+const pc=c=>(c*100).toFixed(1)+'%';
+const hdr=()=>S.cfg.key?{'X-Admin-Key':S.cfg.key}:{};
+/* species photo from frontend/species/<Genus_species>.jpg ; falls back to a letter tile if the file is missing */
+const ph=(n,st='')=>`<div class=tile style="position:relative;overflow:hidden;${st}">${esc(n[0])}<img src="species/${encodeURIComponent(n.replace(/ /g,'_'))}.jpg" alt="${esc(n)}" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>`;
+const cr=n=>{const c=S.cred[n];return c?`<p class=note>Photo: ${esc(c.credit||'unknown')}${/^http/.test(c.license||'')?` &middot; <a style="color:var(--c)" target=_blank href="${esc(c.license)}">licence</a>`:''}${/^http/.test(c.url||'')?` &middot; <a style="color:var(--c)" target=_blank href="${esc(c.url)}">source</a>`:''}</p>`:''};
+
+/* ---------- demo data (only used when the backend is not reachable; NOT verified science) ---------- */
+const MK={'Amphiprion ocellaris':{cn:'Ocellaris clownfish',tx:{Kingdom:'Animalia',Phylum:'Chordata',Class:'Actinopterygii',Family:'Pomacentridae',Genus:'Amphiprion'},d:'Orange fish with three white bands, living among anemone tentacles.',h:'Warm, shallow reefs and lagoons.'},
+'Paracanthurus hepatus':{cn:'Blue tang',tx:{Kingdom:'Animalia',Phylum:'Chordata',Class:'Actinopterygii',Family:'Acanthuridae',Genus:'Paracanthurus'},d:'Bright blue surgeonfish with a black palette-shaped marking.',h:'Coral reefs of the Indo-Pacific.'},
+'Chelonia mydas':{cn:'Green sea turtle',tx:{Kingdom:'Animalia',Phylum:'Chordata',Class:'Reptilia',Order:'Testudines',Family:'Cheloniidae',Genus:'Chelonia'},d:'Large sea turtle with a smooth, oval shell.',h:'Tropical and subtropical coastal waters.'},
+'Linckia laevigata':{cn:'Blue sea star',tx:{Kingdom:'Animalia',Phylum:'Echinodermata',Class:'Asteroidea',Genus:'Linckia'},d:'Slender-armed, bright blue sea star.',h:'Shallow tropical reefs.'}};
+function mock(d){const n=Object.keys(MK),k=1+Math.floor(Math.random()*3),dets=[];
+ for(let i=0;i<k;i++){const w=d.w*(.18+Math.random()*.2),h=d.h*(.18+Math.random()*.2),x=Math.random()*(d.w-w),y=Math.random()*(d.h-h),a=n.sort(()=>Math.random()-.5).slice(0,3),p=[.6+Math.random()*.38,.1,.05];
+ const s=p[0]+p[1]+p[2],c=a.map((v,j)=>({species:v,probability:p[j]/s})),t=c[0].probability;
+ dets.push({id:null,box:[x,y,x+w,y+h],detector_confidence:.8+Math.random()*.19,status:t>=.7?'species':'low_confidence',label:t>=.7?c[0].species:'Possibly '+c[0].species,species:t>=.7?c[0].species:null,confidence:t,candidates:c,common_name:MK[c[0].species].cn})}
+ return{image_status:'ok',message:null,width:d.w,height:d.h,quality:{usable:true,warnings:[]},detections:dets}}
+
+/* ---------- API layer (same shapes as the FastAPI backend) ---------- */
+async function ping(){if(S.cfg.mode==='demo')return S.live=false;try{const r=await fetch(S.cfg.api+'/health',{headers:hdr(),signal:AbortSignal.timeout(2500)});S.live=r.ok;const j=await r.json();S.pub=!!j.public_mode;S.adm=!S.pub||!!j.admin}catch{S.live=false}}
+async function identify(f,d){if(!S.live){await sleep(800);return mock(d)}
+ const fd=new FormData();fd.append('file',f);const la=parseFloat(S.loc.lat),lo=parseFloat(S.loc.lon);if(!isNaN(la)&&!isNaN(lo)){fd.append('lat',la);fd.append('lon',lo)}if(S.loc.date)fd.append('observed_at',S.loc.date);const r=await fetch(S.cfg.api+'/api/identify',{method:'POST',body:fd,headers:hdr()}),j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);return j}
+async function info(n){if(S.info[n])return S.info[n];let o={};
+ if(S.live){try{const r=await fetch(S.cfg.api+'/api/species/'+encodeURIComponent(n));if(r.ok)o=await r.json()}catch{}}
+ else if(MK[n]){const m=MK[n];o={common_name:m.cn,summary:m.d,habitat:m.h,_tx:m.tx,_demo:1}}
+ return S.info[n]=o}
+const RK=['Kingdom','Phylum','Class','Order','Family','Genus','Species'];
+const tax=(i,n)=>{const t=i._tx||Object.fromEntries(Object.entries(i.taxonomy||{}).map(([k,v])=>[k[0].toUpperCase()+k.slice(1),v]));return RK.map(k=>[k,k==='Species'&&/ /.test(n)&&!(i.members)?n:t[k]||null])};
+
+/* ---------- shell ---------- */
+function shell(){document.documentElement.dataset.t=S.cfg.theme;
+ $('#nv').innerHTML=`<div class=logo><span class=lb>AquaVision</span><button class="btn o" style="padding:4px 9px" onclick="$('#nv').classList.toggle('sm')">&#9776;</button></div>`+
+ NAV.map(([k,l])=>`<button class="nb ${PAGES[S.page]===k?'on':''}" onclick="go('${k}')" title="${l}"><svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg><span class=lb>${l}</span></button>`).join('')+
+ `<div class=user><div class=av>MB</div><div class=lb style="flex:1"><b>Marine Biologist</b><div class=mu style="font-size:12px">Researcher</div><div class=mu style="font-size:11px">${S.live?'&#9679; Backend connected':'&#9675; Demo mode'}</div></div><button class="nb lb" style="width:auto;margin:0;padding:8px" onclick="go('set')"><svg viewBox="0 0 24 24"><path d="${IC.set}"/></svg></button></div>`}
+function go(p){S.page=p;$('#pn').classList.remove('open');shell();({dash,det,res,hist,lib,ana,set,map:omap}[p])();$('#mn').scrollTop=0}
+const M=h=>$('#mn').innerHTML=h;
+const allDets=()=>S.hist.flatMap(h=>h.dets);
+
+/* ---------- dashboard ---------- */
+function dash(){const D=allDets(),u=new Set(D.map(d=>d.sp).filter(Boolean)),avg=D.length?D.reduce((a,d)=>a+d.c,0)/D.length:0;
+ M(`<div class=hero><h1>Explore the Hidden World Beneath the Surface.</h1><p class=sub style="margin-bottom:16px">AI-powered marine organism detection, identification, and biodiversity insights.</p><button class=btn onclick="go('det')">Start New Detection</button></div>
+ <div class="g g4">${[['Images analyzed',S.hist.length],['Organisms detected',D.length],['Unique species',u.size],['Avg. confidence',D.length?pc(avg):'-']].map(([a,b])=>`<div class=card><div class=mu>${a}</div><div class=big>${b}</div></div>`).join('')}</div>
+ <h2>Recent Detection Activity</h2><div class=card>${S.hist.length?S.hist.slice(0,6).map(h=>`<div class=row><img class=th src="${h.th}"><div class=sp><b>${esc(h.name)}</b><div class=mu>${h.dets.length} organisms &middot; ${new Set(h.dets.map(d=>d.sp).filter(Boolean)).size} species &middot; ${h.date}</div></div><span class="pill hi">Complete</span></div>`).join(''):'<p class=mu>No analyses yet. Upload your first image in Detect &amp; Classify.</p>'}</div>
+ <h2>Recently Identified Organisms</h2><div class="g g4">${D.filter(d=>d.sp).slice(0,8).map(d=>`<div class=card>${ph(d.sp)}<b>${esc(d.cn||d.sp)}</b><div class=mu><i>${esc(d.sp)}</i></div><span class="pill ${band(d.c)[0]}">${pc(d.c)}</span></div>`).join('')||'<p class=mu>Nothing yet.</p>'}</div>
+ <h2>Detection Analytics</h2><div class="g g3"><div class=card><canvas id=c1></canvas></div><div class=card><canvas id=c2></canvas></div></div>`);charts()}
+let CH=[];function mk(id,type,labels,data,label){if(!$('#'+id))return;const c=getComputedStyle(document.documentElement).getPropertyValue('--mu');
+ CH.push(new Chart($('#'+id),{type,data:{labels,datasets:[{label,data,backgroundColor:type==='line'?'#43D9D044':COL,borderColor:'#43D9D0',fill:true,tension:.3}]},options:{plugins:{legend:{display:type==='doughnut',labels:{color:c}}},scales:type==='doughnut'?{}:{x:{ticks:{color:c}},y:{ticks:{color:c,precision:0},beginAtZero:true}}}}))}
+function charts(){CH.forEach(c=>c.destroy());CH=[];const D=allDets(),by=(f)=>{const m={};D.forEach(d=>{const k=f(d);if(k)m[k]=(m[k]||0)+1});return m};
+ const day={};S.hist.forEach(h=>day[h.date]=(day[h.date]||0)+h.dets.length);const dk=Object.keys(day).sort(),sp=by(d=>d.sp),st=by(d=>d.st);
+ mk('c1','line',dk,dk.map(k=>day[k]),'Organisms detected');mk('c2','bar',Object.keys(sp),Object.values(sp),'Detections');mk('c3','doughnut',Object.keys(st),Object.values(st),'Classification');mk('c4','bar',Object.keys(sp),Object.values(sp),'Most frequent')}
+
+/* ---------- detect & classify ---------- */
+const ST=['Uploading Images','Detecting Organisms','Classifying Organisms','Retrieving Biological Information','Generating Results'];
+function det(){if(S.busy)return prog();
+ M(`<h1>Detect &amp; Classify</h1><p class=sub>Upload &rarr; Detect &rarr; Classify &rarr; Explore results</p>
+ <label class=dz id=dz ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="event.preventDefault();this.classList.remove('drag');add(event.dataTransfer.files)">
+ <svg viewBox="0 0 24 24" style="width:44px;height:44px;color:var(--c)"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><h2>Upload Marine Images</h2><p class=mu>Drag and drop your underwater images here, or browse files.</p><span class=btn style="display:inline-block;margin-top:26px">Browse Files</span>
+ <input type=file hidden multiple accept=".jpg,.jpeg,.png,.webp" onchange="add(this.files)"><p class=note>JPG, JPEG, PNG, WEBP &middot; max 15 MB each &middot; up to 10 images</p></label>
+ <p class=note>For best results, upload clear images with visible marine organisms.</p>
+ ${S.files.length?`<h2>${S.files.length} image(s) selected</h2><div class="g g4">${S.files.map((f,i)=>`<div class=card><img src="${f.url}" style="width:100%;height:120px;object-fit:cover;border-radius:10px"><b style="display:block;margin-top:8px;overflow:hidden;text-overflow:ellipsis">${esc(f.name)}</b><div class=mu>${f.w}&times;${f.h} &middot; ${(f.size/1048576).toFixed(2)} MB</div><span class="pill hi">Ready</span> <button class="btn o" onclick="S.files.splice(${i},1);det()">Remove</button></div>`).join('')}</div><div class=tb><button class="btn o" onclick="S.files=[];det()">Clear All</button></div>`:''}
+ <div class=card style="margin:16px 0;padding:20px 24px"><b>Observation details (optional)</b><p class=note>Saved with the observation and shown on the map. Applies to every image in this batch. Leave blank to use the photo's own GPS and date when it has them.</p>
+ <div class=kv><b>Latitude</b><input type=text placeholder="e.g. -8.4" value="${esc(S.loc.lat)}" oninput="S.loc.lat=this.value"><b>Longitude</b><input type=text placeholder="e.g. 115.2" value="${esc(S.loc.lon)}" oninput="S.loc.lon=this.value"><b>Date observed</b><input type=text placeholder="YYYY-MM-DD" value="${esc(S.loc.date)}" oninput="S.loc.date=this.value"></div></div>
+ <details class=card style="margin:16px 0;padding:20px 24px"><summary style="cursor:pointer;font-weight:800">Advanced Settings</summary>
+ <p class=note>Frontend options. What is actually supported depends on the connected AI model; thresholds below filter the results shown here.</p>
+ <div class="kv"><b>Confidence threshold: <span id=cv>${S.cfg.conf.toFixed(2)}</span></b><input type=range min=0 max=1 step=.05 value=${S.cfg.conf} oninput="S.cfg.conf=+this.value;cv.textContent=(+this.value).toFixed(2);save()">
+ <b>Max detections</b><input type=text value=${S.cfg.max} onchange="S.cfg.max=Math.max(1,+this.value||20);save()">
+ <b>Bounding boxes</b><input type=checkbox ${S.cfg.box?'checked':''} onchange="S.cfg.box=+this.checked;save()" style="width:20px">
+ <b>High-confidence only (&ge;90%)</b><input type=checkbox ${S.cfg.hi?'checked':''} onchange="S.cfg.hi=+this.checked;save()" style="width:20px">
+ <b>Alternative predictions</b><select onchange="S.cfg.alts=+this.value;save()">${[0,2,3,5].map(n=>`<option ${n==S.cfg.alts?'selected':''}>${n}</option>`).join('')}</select></div></details>
+ <button class=btn style="font-size:16px;padding:14px 28px" ${S.files.length?'':'disabled'} onclick="run()">Analyze Marine Organisms</button>`)}
+function add(fl){for(const f of fl){if(S.files.length>=10||!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>15728640)continue;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{S.files.push({f,im,url,name:f.name,size:f.size,w:im.naturalWidth,h:im.naturalHeight});det()};im.src=url}}
+const P={st:0,pct:0,done:0,n:0};
+function prog(){M(`<h1>Analyzing&hellip;</h1><p class=sub>${S.live?'Running on your backend':'Demo mode - simulated detection (backend not connected)'}</p><div class=card>${ST.map((s,i)=>`<div class="stage ${i<P.st?'ok':i==P.st?'on':''}">${i<P.st?'&#10003;':i==P.st?'&#9679;':'&#9675;'} Stage ${i+1}: ${s}</div>`).join('')}<br><div class=bar><i style="width:${P.pct}%"></i></div><p style="margin-top:10px"><b>${Math.round(P.pct)}%</b> &middot; ${P.done}/${S.files.length} images processed &middot; ${P.n} organisms detected so far</p></div>`)}
+async function run(){S.busy=1;S.res=[];Object.assign(P,{st:0,pct:2,done:0,n:0});const N=S.files.length;go('det');const t=()=>S.page==='det'&&prog();
+ await sleep(500);P.st=1;P.pct=10;t();
+ try{for(const f of S.files){const r=await identify(f.f,f);S.res.push({f,r});P.done++;P.n+=r.detections.length;P.pct=10+60*P.done/N;P.st=P.done<N?1:2;t()}
+ P.st=3;t();const nm=new Set(S.res.flatMap(x=>x.r.detections.map(d=>d.species||d.candidates[0].species)));let k=0;for(const n of nm){await info(n);P.pct=70+20*(++k/nm.size);t()}
+ P.st=4;P.pct=95;t();await sleep(500);
+ for(const x of S.res){const ds=sel(x.r);S.hist.unshift({id:Date.now()+Math.random(),name:x.f.name,date:new Date().toISOString().slice(0,10),th:thumb(x.f),dets:ds.map(d=>({sp:d.species,cn:d.common_name,c:d.confidence,st:d.status}))})}save();
+ S.busy=null;S.ri=0;S.sel=0;go('res')}catch(e){S.busy=null;go('det');$('#mn').insertAdjacentHTML('afterbegin',`<div class=warn><b>Analysis failed:</b> ${esc(e.message)}</div>`)}}
+function thumb(f){const c=document.createElement('canvas');c.width=96;c.height=96;try{c.getContext('2d').drawImage(f.im,0,0,96,96)}catch{}return c.toDataURL('image/jpeg',.6)}
+const sel=r=>r.detections.filter(d=>S.cfg.hi?d.confidence>=.9:(d.confidence>=S.cfg.conf||d.status!=='species')).slice(0,S.cfg.max);
+
+/* ---------- results ---------- */
+function res(){const x=S.res[S.ri];if(!x)return go('det');const r=x.r,f=x.f,ds=sel(r),w=r.width||f.w,h=r.height||f.h,U=new Set(ds.map(d=>d.species).filter(Boolean)),avg=ds.length?ds.reduce((a,d)=>a+d.confidence,0)/ds.length:0;
+ const tabs=S.res.length>1?`<div class=tb>${S.res.map((y,i)=>`<button class="btn ${i==S.ri?'':'o'}" onclick="S.ri=${i};S.sel=0;res()">${esc(y.f.name)}</button>`).join('')}</div>`:'';
+ const issue=r.image_status!=='ok'?`<div class=warn><b>${r.image_status==='unclear_image'?'Image too unclear':'No organism found'}:</b> ${esc(r.message||'')}</div>`:'';
+ const wr=(r.quality?.warnings||[]).length?`<div class=warn>Image quality notes: ${r.quality.warnings.map(esc).join(', ')}</div>`:'';
+ const hid=S.cfg.hi&&r.detections.length>ds.length?`<p class=note>${r.detections.length-ds.length} lower-confidence detection(s) hidden.</p>`:'';
+ M(`<h1>Detection Results</h1><p class=sub>${esc(f.name)} &middot; ${new Date().toISOString().slice(0,10)} &middot; <span class="pill hi">Complete</span>${S.live?'':' <span class="pill mo">Demo data</span>'}</p><div class=tb><button class="btn o" onclick="S.cfg.hi^=1;save();S.sel=0;res()">${S.cfg.hi?'High-confidence only: ON (click to show all)':'Showing all detections (click for high-confidence only)'}</button></div>${hid}${tabs}${issue}${wr}
+ <div class="g g4" style="margin-bottom:14px">${[['Organisms',ds.length],['Unique species',U.size],['Avg. confidence',ds.length?pc(avg):'-'],['Categories',new Set(ds.map(d=>d.status)).size]].map(([a,b])=>`<div class=card><div class=mu>${a}</div><div class=big>${b}</div></div>`).join('')}</div>
+ <div class=res><div><div class="stg ${S.cfg.box?'':'hb'} ${S.cfg.lab?'':'hl'}" id=stg><div class=zoom id=zm style="transform:scale(${S.z||1})"><img id=im src="${f.url}">${ds.map((d,i)=>{const[a,b,c,e]=d.box,k=COL[i%8];return`<div class="bx ${i==S.sel?'sel':''}" onclick="pick(${i})" style="left:${a/w*100}%;top:${b/h*100}%;width:${(c-a)/w*100}%;height:${(e-b)/h*100}%;border-color:${k}"><span style="background:${k}">#${String(i+1).padStart(2,'0')} ${esc(d.species||d.label)} ${Math.round(d.confidence*100)}%</span></div>`}).join('')}</div></div>
+ <div class=tb><button class="btn o" onclick="zm_(.25)">Zoom In</button><button class="btn o" onclick="zm_(-.25)">Zoom Out</button><button class="btn o" onclick="S.z=1;res()">Reset</button><button class="btn o" onclick="$('#stg').requestFullscreen()">Fullscreen</button><button class="btn o" onclick="S.cfg.box^=1;save();res()">Toggle Boxes</button><button class="btn o" onclick="S.cfg.lab^=1;save();res()">Toggle Labels</button><button class="btn o" onclick="dlImg()">Download Annotated</button></div></div>
+ <div class=card><b>Detections</b>${ds.map((d,i)=>`<div class=row style="cursor:pointer" onclick="pick(${i})"><span style="width:10px;height:10px;border-radius:50%;background:${COL[i%8]}"></span><span class=sp>#${String(i+1).padStart(2,'0')} ${esc(d.common_name||d.label)}</span><b>${pc(d.confidence)}</b></div>`).join('')||'<p class=mu>None</p>'}</div></div>
+ <h2>Organism Classification Cards</h2>${ds.map((d,i)=>card(d,i,w,h,f)).join('')}`)}
+const zm_=v=>{S.z=Math.min(4,Math.max(1,(S.z||1)+v));res()};
+function pick(i){S.sel=i;res();document.getElementById('cd'+i)?.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('cd'+i)?.setAttribute('open','')}
+const stLabel={species:'Species',genus_level:'Genus level (look-alikes)',low_confidence:'Low confidence',other_marine_organism:'Other marine organism'};
+function card(d,i,w,h,f){const[a,b,c,e]=d.box,s=64/Math.max(c-a,e-b),bd=band(d.confidence),k=COL[i%8],alts=d.candidates.slice(0,S.cfg.alts);
+ return`<details class="card ${i==S.sel?'sel':''}" id=cd${i} ${i==S.sel?'open':''}><summary><div class=crop style="border-color:${k};background-image:url(${f.url});background-size:${w*s}px ${h*s}px;background-position:${-a*s}px ${-b*s}px"></div><div class=sp><b>#${String(i+1).padStart(2,'0')} ${esc(d.common_name||d.label)}</b><div class=mu><i>${esc(d.species||d.genus||'-')}</i></div></div><span class="pill ${bd[0]}">${pc(d.confidence)} &middot; ${bd[1]}</span></summary>
+ <div class=bd><div class=kv><b>Result type</b><span>${stLabel[d.status]}${d.note?' - '+esc(d.note):''}</span><b>Bounding box ID</b><span>BX-${String(i+1).padStart(2,'0')}</span><b>Verification</b><span>${vtxt(d)}</span></div>
+ <p class=note>Confidence bands are application-defined, not guaranteed probabilities of correctness.</p>
+ ${alts.length?`<details><summary style="cursor:pointer;margin:10px 0">Alternative Classifications</summary>${alts.map(c=>`<div class=row><span class=sp>${esc(c.species)}</span><span>${pc(c.probability)}</span></div>`).join('')}<p class=note>Model predictions, not independently verified identifications.</p></details>`:''}
+ <div class=tb><button class=btn onclick="panel(${i})">View Full Information</button><button class="btn o" onclick="pick(${i})">View Location in Image</button><button class="btn o" onclick="rep(${i})">Download Organism Report</button>${S.live&&d.id?`<button class="btn o" onclick="vopen(${d.id},'${esc(d.species||d.candidates[0]?.species||'')}')">${d.verified?'Change verification':'Verify species'}</button>`:''}</div></div></details>`}
+async function panel(i){const x=S.res[S.ri],d=sel(x.r)[i],n=d.species||d.candidates[0].species,o=await info(n),T=tax(o,n),bd=band(d.confidence);
+ const F=(l,v)=>`<b>${l}</b><span>${v?esc(v):'<span class=mu>Not available</span>'}</span>`,src=o.sources||{},L=[...(src.curated||[]).map(u=>u),src.worms,src.wikipedia].filter(Boolean);
+ $('#pn').innerHTML=`<button class="btn o" onclick="$('#pn').classList.remove('open')" style="float:right">Close</button><h1>${esc(d.common_name||o.common_name||d.label)}</h1><p class=mu><i>${esc(n)}</i></p>
+ ${ph(n,'height:220px;margin-top:14px')}${cr(n)}<span class="pill ${bd[0]}">${pc(d.confidence)} &middot; ${bd[1]}</span>${o._demo?' <span class="pill mo">Demo data</span>':''}
+ <h2>Taxonomy</h2><div class=chain>${T.map(([k,v],j)=>`<span class="${v?'':'n'}" title="${k}">${v?esc(v):k+': n/a'}</span>${j<6?'&rsaquo;':''}`).join('')}</div>
+ <h2>Biology &amp; Ecology</h2><div class=kv>${F('Description',o.summary||o.biology)}${F('Habitat',o.habitat)}${F('Geographical distribution',o.distribution)}${F('Diet',o.diet)}${F('Behaviour',o.behaviour)}${F('Ecological importance',o.ecological_importance)}${F('Conservation status',o.conservation_status)}${F('Interesting facts',o.facts)}</div>
+  <h2>Identification Details</h2><div class=kv>${F('Image',x.f.name)}${F('Detection ID',d.id?'DET-'+d.id:'BX-'+String(i+1).padStart(2,'0'))}${F('Bounding box',d.box.map(v=>Math.round(v)).join(', '))}${F('Confidence',pc(d.confidence))}${F('Model prediction',d.label)}${F('Date of analysis',new Date().toISOString().slice(0,10))}</div>
+ ${L.length?`<h2>Sources &amp; where to verify</h2>${L.map(u=>/^http/.test(u)?`<div><a style="color:var(--c)" target=_blank href="${esc(u)}">${esc(u)}</a></div>`:`<div>${esc(u)}</div>`).join('')}`:'<p class=note>No source links available for this organism.</p>'}`;$('#pn').classList.add('open')}
+function rep(i){const x=S.res[S.ri],d=sel(x.r)[i];const t=`AquaVision organism report\nImage: ${x.f.name}\nResult: ${d.label}\nSpecies: ${d.species||'-'}\nConfidence: ${pc(d.confidence)}\nBox: ${d.box.map(Math.round)}\nAlternatives: ${d.candidates.map(c=>c.species+' '+pc(c.probability)).join('; ')}\nModel predictions are not verified identifications.\n`;
+ Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([t])),download:`organism-${i+1}.txt`}).click()}
+function dlImg(){const x=S.res[S.ri],im=$('#im'),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);g.lineWidth=Math.max(3,c.width/300);g.font=`bold ${Math.max(14,c.width/50)}px sans-serif`;
+ sel(x.r).forEach((d,i)=>{const[a,b,e,f]=d.box;g.strokeStyle=g.fillStyle=COL[i%8];g.strokeRect(a,b,e-a,f-b);g.fillText(`#${i+1} ${d.species||d.label} ${Math.round(d.confidence*100)}%`,a,Math.max(16,b-6))});
+ c.toBlob(b=>Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:'annotated-'+x.f.name}).click())}
+
+/* ---------- history, library, analytics, settings ---------- */
+function histLocal(){M(`<h1>Detection History</h1><p class=sub>Analyses stored in this browser.</p><div class=card>${S.hist.length?S.hist.map(h=>`<div class=row><img class=th src="${h.th}"><div class=sp><b>${esc(h.name)}</b><div class=mu>${h.date} &middot; ${h.dets.length} organisms</div><div>${h.dets.map(d=>`<span class=pill>${esc(d.cn||d.sp||'Other')} ${pc(d.c)}</span> `).join('')}</div></div></div>`).join(''):'<p class=mu>No history yet.</p>'}</div>${S.hist.length?'<br><button class="btn o" onclick="S.hist=[];save();hist()">Clear history</button>':''}`)}
+async function lib(){if(!S.lib.length){S.lib=S.live?await fetch(S.cfg.api+'/api/species').then(r=>r.json()).catch(()=>[]):Object.entries(MK).map(([k,v])=>({scientific_name:k,common_name:v.cn}))}
+ const q=S.q.toLowerCase(),L=S.lib.filter(s=>(s.scientific_name+(s.common_name||'')).toLowerCase().includes(q));
+ M(`<h1>Marine Species Library</h1><p class=sub>Species this model can identify.${S.live?'':' (Demo list)'}</p><input type=text id=sq placeholder="Search by common or scientific name" value="${esc(S.q)}" oninput="S.q=this.value;lib()" style="max-width:420px;margin-bottom:16px"><div class="g g4">${L.map(s=>`<div class=card style="cursor:pointer" onclick="libOpen('${esc(s.scientific_name)}')">${ph(s.scientific_name)}<b>${esc(s.common_name||s.scientific_name)}</b><div class=mu><i>${esc(s.scientific_name)}</i></div></div>`).join('')||'<p class=mu>No matches.</p>'}</div>`);const e=$('#sq');if(e&&S.q){e.focus();e.setSelectionRange(S.q.length,S.q.length)}}
+async function libOpen(n){const o=await info(n),bk=[S.res,S.ri];S.res=[{f:{name:'Species library',url:''},r:{detections:[{box:[0,0,1,1],id:null,label:n,species:n,common_name:o.common_name,confidence:1,candidates:[{species:n,probability:1}]}]}}];S.ri=0;const p=panel(0);S.res=bk[0];S.ri=bk[1];await p;$('#pn .pill')?.remove()}
+function ana(){M(`<h1>Analytics</h1><p class=sub>Based on analyses stored in this browser.</p><div class="g g3"><div class=card><b>Organisms over time</b><canvas id=c1></canvas></div><div class=card><b>Most frequently detected species</b><canvas id=c4></canvas></div><div class=card><b>Classification result types</b><canvas id=c3></canvas></div></div><h2>Model accuracy (verified observations)</h2><div id=acc class=card>Loading&hellip;</div>`);charts();accPanel()}
+function set(){M(`<h1>Settings</h1><p class=sub>Preferences are saved in this browser.</p><div class="card" style="max-width:640px"><div class=kv><b>Theme</b><select onchange="S.cfg.theme=this.value;save();shell();set()"><option value=dark ${S.cfg.theme=='dark'?'selected':''}>Dark (default)</option><option value=light ${S.cfg.theme=='light'?'selected':''}>Light</option></select>
+ <b>Backend URL</b><input type=text value="${esc(S.cfg.api)}" onchange="S.cfg.api=this.value.replace(/\\/$/,'');save()">
+ <b>Mode</b><select onchange="S.cfg.mode=this.value;save()"><option value=auto ${S.cfg.mode=='auto'?'selected':''}>Auto (use backend if reachable)</option><option value=demo ${S.cfg.mode=='demo'?'selected':''}>Demo data only</option></select>
+ <b>Admin key</b><input type=password placeholder="site owner only" value="${esc(S.cfg.key||'')}" onchange="S.cfg.key=this.value.trim();save()"></div>
+ <p class=note>Status: ${S.live?'backend connected':'demo mode'}.</p><br><button class=btn onclick="ping().then(()=>{S.lib=[];shell();set()})">Reconnect to backend</button></div>`)}
+/* ---------- verification, backend history, accuracy ---------- */
+const vtxt=d=>{if(!S.live)return'<span class=mu>Backend not connected</span>';if(!d.id)return'<span class=mu>Not saved</span>';if(!d.verified)return'<span class=mu>Not verified yet</span>';
+ const ok=(d.species||d.candidates[0]?.species)===d.verified||(d.status==='other_marine_organism'&&d.verified==='other_marine_organism');
+ return`${esc(d.verified)} <span class="pill ${ok?'hi':'lo'}">${ok?'matches the prediction':'differs from the prediction'}</span>`};
+async function libLoad(){if(!S.lib.length&&S.live)S.lib=await fetch(S.cfg.api+'/api/species').then(r=>r.json()).catch(()=>[])}
+async function verify(id,label){const r=await fetch(S.cfg.api+'/api/detections/'+id+'/verify',{method:'PATCH',headers:{'Content-Type':'application/json',...hdr()},body:JSON.stringify({verified_label:label,verified_by:'frontend'})});
+ const j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);return j}
+async function vopen(did,pre){await libLoad();
+ const o=S.lib.map(x=>`<option value="${esc(x.scientific_name)}">${esc(x.common_name||x.scientific_name)} (${esc(x.scientific_name)})</option>`).join('')+'<option value="other_marine_organism">Other marine organism (none of these)</option>';
+ const m=document.createElement('div');m.id='vm';m.style.cssText='position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:20';
+ m.innerHTML=`<div class=card style="width:min(460px,92vw);padding:24px"><h2 style="margin-top:0">Verify this detection</h2><p class=note>What is it really? Your answer is saved and used to measure the model's accuracy.</p><select id=vs style="margin-top:10px">${o}</select><div class=tb style="margin-top:16px"><button class=btn onclick="vsave(${did})">Save verification</button><button class="btn o" onclick="$('#vm').remove()">Cancel</button></div><p id=ve class=note></p></div>`;
+ document.body.appendChild(m);if(pre&&[...$('#vs').options].some(x=>x.value===pre))$('#vs').value=pre}
+async function vsave(did){try{const j=await verify(did,$('#vs').value);$('#vm').remove();
+ S.res.forEach(x=>x.r.detections.forEach(d=>{if(d.id===did)d.verified=j.verified_label}));
+ ({res,hist,ana}[S.page]||(()=>{}))()}catch(e){$('#ve').textContent='Could not save: '+e.message}}
+async function hist(){if(!S.live||!S.adm)return histLocal();
+ M('<h1>Detection History</h1><p class=sub>Loading saved observations&hellip;</p>');let L;
+ try{L=await fetch(S.cfg.api+'/api/observations?limit=100',{headers:hdr()}).then(r=>r.json());if(!Array.isArray(L))throw new Error('unexpected reply')}catch(e){return M('<h1>Detection History</h1><div class=warn>Could not load observations: '+esc(e.message)+'</div>')}
+ M(`<h1>Detection History</h1><p class=sub>Saved observations from your backend. Click a result to verify it; verified results feed the accuracy numbers in Analytics.</p><div class=card>${L.length?L.map(o=>`<div class=row><img class=th src="${esc(S.cfg.api+o.image_url)}"><div class=sp><b>${esc((o.observed_at||o.created_at||'').slice(0,10))}</b> <span class=mu>${o.latitude!=null?'&middot; '+(+o.latitude).toFixed(2)+', '+(+o.longitude).toFixed(2):'&middot; no location'}</span><div>${o.detections.map(d=>`<span class="pill ${d.verified_label?'hi':''}" style="cursor:pointer;margin:2px 4px 2px 0" onclick="vopen(${d.id},'${esc(d.top1_label||'')}')">${esc(d.label)} ${pc(d.confidence)} ${d.verified_label?'&#10003; '+esc(d.verified_label):'&middot; verify'}</span>`).join('')}</div></div></div>`).join(''):'<p class=mu>No saved observations yet.</p>'}</div>`)}
+async function accPanel(){const el=$('#acc');if(!el)return;
+ if(!S.live||!S.adm){el.innerHTML='<p class=mu>'+(S.live?'Accuracy figures are visible to the site administrator only.':'Connect the backend to see accuracy from verified observations.')+'</p>';return}
+ try{const a=await fetch(S.cfg.api+'/api/accuracy',{headers:hdr()}).then(r=>r.json());
+  if(!a.verified_detections){el.innerHTML=`<p class=mu>No verified observations yet. Open Detection History and verify some results (${a.total_detections||0} detections saved so far).</p>`;return}
+  const f=a.final_answer;
+  el.innerHTML=`<div class="g g4">${[['Verified detections',a.verified_detections],['Exactly right',pc(f.correct_rate)],['Right or cautious',pc(f.correct_or_cautious_rate)],['Serious errors',pc(f.serious_error_rate)]].map(([x,y])=>`<div class=card style="background:var(--s2)"><div class=mu>${x}</div><div class=big>${y}</div></div>`).join('')}</div>${a.note?`<p class=note>${esc(a.note)}</p>`:''}
+  <div class="g g3" style="margin-top:14px"><div class=card style="background:var(--s2)"><b>What the user was shown</b><canvas id=c5></canvas></div>
+  <div class=card style="background:var(--s2)"><b>Per species</b><table style="margin-top:8px"><tr class=mu><td>Species</td><td>Photos</td><td>Exactly right</td></tr>${Object.entries(a.per_class).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.support}</td><td>${pc(v.recall)}</td></tr>`).join('')}</table></div>
+  <div class=card style="background:var(--s2)"><b>Most common mistakes</b>${a.top_mistakes.length?a.top_mistakes.map(m=>`<div class=row><span class=sp>App said <b>${esc(m.app_said)}</b>, actually <b>${esc(m.actually)}</b></span><span>&times;${m.count}</span></div>`).join(''):'<p class=mu>None</p>'}</div></div>
+  <p class=note>Right or cautious counts honest "not sure" answers as acceptable. Serious errors are confident wrong answers, including naming a species for an animal the model does not know.</p>`;
+  mk('c5','bar',Object.keys(f.outcomes),Object.values(f.outcomes),'Detections')
+ }catch(e){el.innerHTML='<p class=mu>Could not load accuracy: '+esc(e.message)+'</p>'}}
+let LM=null;
+async function omap(){
+ if(typeof L==='undefined')return M('<h1>Observation Map</h1><div class=warn>The map library could not load. An internet connection is needed for the map.</div>');
+ M(`<h1>Observation Map</h1><p class=sub>Your saved observations, and where each species has been recorded before.</p>
+ <div class=tb style="align-items:center"><select id=ms onchange="mapSp(this.value)" style="max-width:340px" ${S.live?'':'disabled'}><option value="">Show previous records of a species&hellip;</option></select><span id=mi class=note></span></div>
+ <div id=mp></div>
+ <p class=note>Teal: your saved observations${S.live?'':' (demo markers)'}. Amber: records of the selected species from GBIF (open data).</p>`);
+ if(LM){LM.remove();LM=null}
+ LM=L.map('mp').setView([10,20],2);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(LM);
+ LM.og=L.layerGroup().addTo(LM);LM.gb=L.layerGroup().addTo(LM);
+ const dot=(ll,c,r,h)=>L.circleMarker(ll,{radius:r,color:c,fillColor:c,fillOpacity:.7,weight:2}).bindPopup(h);
+ const pts=[];
+ if(!S.live){[[-18.3,147.7,'Great Barrier Reef'],[27.9,34.4,'Red Sea'],[-8.4,115.2,'Bali']].forEach(([a,b,n])=>{dot([a,b],'#43D9D0',9,'<b>Demo marker</b><br>'+n).addTo(LM.og);pts.push([a,b])});$('#mi').textContent='Demo mode: connect the backend to see your real observations.'}
+ else{try{
+  if(!S.lib.length)S.lib=await fetch(S.cfg.api+'/api/species').then(r=>r.json());
+  $('#ms').insertAdjacentHTML('beforeend',S.lib.map(s=>`<option value="${esc(s.scientific_name)}">${esc(s.common_name||s.scientific_name)}</option>`).join(''));
+  const g=S.adm?await fetch(S.cfg.api+'/api/observations/geojson',{headers:hdr()}).then(r=>r.json()):{features:[]};
+  g.features.forEach(f=>{const[lo,la]=f.geometry.coordinates,p=f.properties;pts.push([la,lo]);
+   dot([la,lo],'#43D9D0',9,`<img src="${esc(S.cfg.api+p.image_url)}" style="width:170px;border-radius:8px"><br><b>${p.labels.map(x=>esc(x)).join(', ')}</b><br>${esc((p.observed_at||'Date unknown').slice(0,10))}`).addTo(LM.og)});
+  $('#mi').textContent=g.features.length?g.features.length+' saved observation(s) with a location':(S.adm?'No saved observations with a location yet. Add latitude/longitude (or use photos with GPS) in Detect & Classify.':'Saved observations are private. The amber layer shows public GBIF records.')
+ }catch(e){$('#mi').textContent='Could not load observations: '+e.message}}
+ if(pts.length)LM.fitBounds(pts,{padding:[40,40],maxZoom:8})}
+async function mapSp(n){LM.gb.clearLayers();if(!n)return;$('#mi').textContent='Loading records...';
+ try{const j=await fetch(S.cfg.api+'/api/species/'+encodeURIComponent(n)+'/occurrences?limit=300').then(r=>r.json());
+  j.points.forEach(p=>L.circleMarker([p.latitude,p.longitude],{radius:4,color:'#f1cf7a',fillColor:'#f1cf7a',fillOpacity:.6,weight:1}).bindPopup(`<b>${esc(p.species||n)}</b><br>${esc((p.event_date||'').slice(0,10))} ${esc(p.country||'')}`).addTo(LM.gb));
+  $('#mi').textContent=j.points.length+' GBIF record(s) for '+n;
+  if(j.points.length)LM.fitBounds(j.points.map(p=>[p.latitude,p.longitude]),{padding:[40,40],maxZoom:6})}catch(e){$('#mi').textContent='Could not load records: '+e.message}}
+fetch('species/credits.json').then(r=>r.ok?r.json():{}).then(j=>S.cred=j).catch(()=>{});
+ping().then(()=>go('dash'));
+</script></body></html>

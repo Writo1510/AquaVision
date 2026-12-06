@@ -1,0 +1,62 @@
+{
+  "Amphiprion ocellaris": {
+    "credit": "Rui",
+    "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+    "url": "https://www.gbif.org/occurrence/5938173600",
+    "source": "GBIF / iNaturalist"
+  },
+  "Amphiprion percula": {
+    "credit": "Ocean Safari",
+    "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+    "url": "https://www.gbif.org/occurrence/5938120409",
+    "source": "GBIF / iNaturalist"
+  },
+  "Chelonia mydas": {
+    "credit": "staircase_wit",
+    "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+    "url": "https://www.gbif.org/occurrence/5938029676",
+    "source": "GBIF / iNaturalist"
+  },
+  "Hippocampus kuda": {
+    "credit": "afguemas",
+    "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+    "url": "https://www.gbif.org/occurrence/5938046640",
+    "source": "GBIF / iNaturalist"
+  },
+  "Linckia laevigata": {
+    "credit": "articavisuals",
+    "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+    "url": "https://www.gbif.org/occurrence/5938199988",
+    "source": "GBIF / iNaturalist"
+  },
+  "Mobula birostris": {
+    "credit": "Christy T Judd",
+    "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+    "url": "https://www.gbif.org/occurrence/6130361695",
+    "source": "GBIF / iNaturalist"
+  },
+  "Octopus vulgaris": {
+    "credit": "Susanne Spindler",
+    "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "url": "https://www.gbif.org/occurrence/5938070861",
+    "source": "GBIF / iNaturalist"
+  },
+  "Paracanthurus hepatus": {
+    "credit": "Nicola Crockford",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "url": "https://www.gbif.org/occurrence/6551732369",
+    "source": "GBIF / iNaturalist"
+  },
+  "Pomacanthus imperator": {
+    "credit": "sputts",
+    "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+    "url": "https://www.gbif.org/occurrence/5938083551",
+    "source": "GBIF / iNaturalist"
+  },
+  "Pterois volitans-miles complex": {
+    "credit": "Jay Paroline",
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "url": "https://www.gbif.org/occurrence/5938110678",
+    "source": "GBIF / iNaturalist"
+  }
+}

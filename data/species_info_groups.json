@@ -1,0 +1,19 @@
+{
+  "Pterois volitans-miles complex": {
+    "common_name": "Lionfish (red lionfish / devil firefish)",
+    "biology": "Banded red-brown and white fish with feathery pectoral fins and long venomous dorsal spines, up to about 40 cm. The two species look so alike they cannot be told apart reliably from photos.",
+    "habitat": "Coral and rocky reefs, lagoons, seagrass, mangroves and artificial structures such as wrecks, from shallow water to deeper reef.",
+    "ecological_importance": "Where invasive, it eats many young native reef fish and competes with native predators, so it is controlled by culling and fishing.",
+    "conservation_status": "Both species are Least Concern (IUCN); in the invaded range they are managed as invasive.",
+    "sources": [
+      "https://www.fishbase.se/summary/Pterois-volitans",
+      "https://www.iucnredlist.org/search?query=Pterois%20volitans&searchType=species",
+      "https://www.fishbase.se/summary/Pterois-miles",
+      "https://www.iucnredlist.org/search?query=Pterois%20miles&searchType=species"
+    ],
+    "distribution": "Native to the Indo-Pacific (P. volitans) and Indian Ocean and Red Sea (P. miles). Invasive in the western Atlantic, Caribbean and Gulf of Mexico, and P. miles in the Mediterranean.",
+    "diet": "Ambush predator of small fishes and crustaceans, swallowed whole.",
+    "behaviour": "Hunts mainly at dusk and night, herding prey into a corner with its fins; the venomous spines are used in defence. Breeds frequently.",
+    "facts": "The Atlantic invasion is widely thought to have started with aquarium releases off Florida in the 1980s. Their spines give a painful sting, so never handle them."
+  }
+}

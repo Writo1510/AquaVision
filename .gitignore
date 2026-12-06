@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+# your data and test material stay on your machine (the backup script covers them)
+data/*.db
+data/uploads/
+data/test_uploads/
+test_set_FIXED/
+test_photos/
+test_images/
+models_archive/
+backup_*/
+results_*.csv
+test_results.csv
+*.zip
+*.pt
+*.bak

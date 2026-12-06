@@ -1,0 +1,2 @@
+# Only needed for scripts/make_dummy_models.py (a plumbing test), not for running the API.
+onnx>=1.15

@@ -1,0 +1,13 @@
+.venv
+.git
+__pycache__
+*.pyc
+data/*.db
+data/uploads
+data/test_uploads
+test_set_FIXED
+test_photos
+models_archive
+backup_*
+*.zip
+*.pt
