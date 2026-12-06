@@ -94,7 +94,7 @@ classifier, including look-alike species so the model learns "similar is not the
 
 ## Licences and credits
 
-Code: add your chosen licence here.
+Code: AGPL-3.0.
 
 - Training and species photos are CC-licensed iNaturalist observations obtained through GBIF; each photo's credit and
   licence are in `frontend/species/credits.json`. Respect those licences (some are non-commercial).
