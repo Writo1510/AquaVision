@@ -60,6 +60,7 @@ canvas{max-height:230px}
 </style></head>
 <body>
 <nav id="nv"></nav><main id="mn"></main><aside id="pn"></aside>
+<script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),sleep=t=>new Promise(r=>setTimeout(r,t)),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IC={dash:'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z',det:'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 9a3 3 0 100 6 3 3 0 000-6z',hist:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',lib:'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16',ana:'M5 20V10M12 20V4M19 20v-7',map:'M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12a2 2 0 100-4 2 2 0 000 4z',set:'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3'};
@@ -67,7 +68,7 @@ const NAV=[['dash','Dashboard'],['det','Detect & Classify'],['hist','Detection H
 const COL=['#43D9D0','#f1cf7a','#f09a96','#a5b4fc','#86efac','#f9a8d4','#fdba74','#67e8f9'];
 const PAGES={dash:'dash',det:'det',res:'det',hist:'hist',lib:'lib',ana:'ana',set:'set',map:'map'};
 const S={page:'dash',files:[],res:[],ri:0,sel:0,busy:null,live:false,q:'',lib:[],cred:{},loc:{lat:'',lon:'',date:''},info:{},hist:JSON.parse(localStorage.aqh||'[]'),
- pub:false,adm:true,cfg:Object.assign({api:(location.port==='5173'||location.protocol==='file:')?'http://127.0.0.1:8000':location.origin,key:'',mode:'auto',conf:.5,max:20,box:1,lab:1,alts:3,hi:1,theme:'dark'},JSON.parse(localStorage.aqc||'{}'))};
+ pub:false,adm:true,cfg:Object.assign({api:window.API_BASE||((location.port==='5173'||location.protocol==='file:')?'http://127.0.0.1:8000':location.origin),key:'',mode:'auto',conf:.5,max:20,box:1,lab:1,alts:3,hi:1,theme:'dark'},JSON.parse(localStorage.aqc||'{}'))};
 const save=()=>{localStorage.aqc=JSON.stringify(S.cfg);localStorage.aqh=JSON.stringify(S.hist.slice(0,60))};
 const band=c=>c>=.9?['hi','High confidence']:c>=.7?['mo','Moderate confidence']:['lo','Low confidence'];
 const pc=c=>(c*100).toFixed(1)+'%';
@@ -88,7 +89,7 @@ function mock(d){const n=Object.keys(MK),k=1+Math.floor(Math.random()*3),dets=[]
  return{image_status:'ok',message:null,width:d.w,height:d.h,quality:{usable:true,warnings:[]},detections:dets}}
 
 /* ---------- API layer (same shapes as the FastAPI backend) ---------- */
-async function ping(){if(S.cfg.mode==='demo')return S.live=false;try{const r=await fetch(S.cfg.api+'/health',{headers:hdr(),signal:AbortSignal.timeout(2500)});S.live=r.ok;const j=await r.json();S.pub=!!j.public_mode;S.adm=!S.pub||!!j.admin}catch{S.live=false}}
+async function ping(){if(S.cfg.mode==='demo')return S.live=false;try{const r=await fetch(S.cfg.api+'/health',{headers:hdr(),signal:AbortSignal.timeout(S.cfg.api.includes('127.0.0.1')?2500:70000)});S.live=r.ok;const j=await r.json();S.pub=!!j.public_mode;S.adm=!S.pub||!!j.admin}catch{S.live=false}}
 async function identify(f,d){if(!S.live){await sleep(800);return mock(d)}
  const fd=new FormData();fd.append('file',f);const la=parseFloat(S.loc.lat),lo=parseFloat(S.loc.lon);if(!isNaN(la)&&!isNaN(lo)){fd.append('lat',la);fd.append('lon',lo)}if(S.loc.date)fd.append('observed_at',S.loc.date);const r=await fetch(S.cfg.api+'/api/identify',{method:'POST',body:fd,headers:hdr()}),j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);return j}
 async function info(n){if(S.info[n])return S.info[n];let o={};
@@ -259,5 +260,6 @@ async function mapSp(n){LM.gb.clearLayers();if(!n)return;$('#mi').textContent='L
   $('#mi').textContent=j.points.length+' GBIF record(s) for '+n;
   if(j.points.length)LM.fitBounds(j.points.map(p=>[p.latitude,p.longitude]),{padding:[40,40],maxZoom:6})}catch(e){$('#mi').textContent='Could not load records: '+e.message}}
 fetch('species/credits.json').then(r=>r.ok?r.json():{}).then(j=>S.cred=j).catch(()=>{});
+shell();M('<h1>AquaVision</h1><p class=sub>Connecting to the server&hellip; the first visit can take up to a minute while a free server wakes up.</p>');
 ping().then(()=>go('dash'));
 </script></body></html>
