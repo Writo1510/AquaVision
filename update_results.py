@@ -24,20 +24,17 @@ r = db.accuracy_report()
 if not r.get("verified_detections"):
     sys.exit("No verified detections in that database yet. Run run_tests.ps1 on test_set_FIXED first.")
 f, n = r["final_answer"], r["verified_detections"]
-other = r["per_class"].get("other_marine_organism")
 pc = lambda x: "n/a" if x is None else f"{x:.1%}"
 label = a.label or f"**Current model**, HIGH {settings.high_conf:.2f} / LOW {settings.low_conf:.2f} (n={n})"
-row = "| {} | {} | {} | {} | {} | {} |".format(
-    label, pc(f["correct_rate"]), pc(f["correct_or_cautious_rate"]), pc(f["serious_error_rate"]),
-    pc(other["recall"]) if other else "n/a",
-    pc(f["outcomes"].get("false_id", 0) / other["support"]) if other else "n/a")
+row = "| {} | {} | {} | {} |".format(
+    label, pc(f["correct_rate"]), pc(f["correct_or_cautious_rate"]), pc(f["serious_error_rate"]))
 
 HISTORY = [
-    "| Model 2, default thresholds (n=67) | n/a | 83.6% | 11.9% | 15.4% | n/a |",
-    "| Model 2, tuned thresholds: HIGH 0.90 / LOW 0.60 (n=67) | 82.1% | 91.0% | 4.5% | 30.8% | 23.1% |",
+    "| Model 2, default thresholds (n=67) | n/a | 83.6% | 11.9% |",
+    "| Model 2, tuned thresholds: HIGH 0.90 / LOW 0.60 (n=67) | 82.1% | 91.0% | 4.5% |",
 ]
-header = ["| Model | Exactly right | Right or cautious | Serious errors | Unseen animals answered \"Other\" | Unseen animals wrongly named |",
-          "|---|---|---|---|---|---|"]
+header = ["| Model | Exactly right | Right or cautious | Serious errors |",
+          "|---|---|---|---|"]
 table = "\n".join(header + HISTORY + [row])
 
 readme = Path("README.md")
